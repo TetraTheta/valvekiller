@@ -1,0 +1,13 @@
+[package]
+name = "valvekiller"
+version = "0.1.0"
+edition = "2024"
+description = "Crash the Valve001 window process to force a dump"
+license = "MIT"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
