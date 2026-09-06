@@ -28,7 +28,15 @@ mod app {
     fn CloseHandle(handle: Handle) -> i32;
     fn VirtualAllocEx(process: Handle, address: *const c_void, size: usize, allocation_type: u32, protect: u32) -> *mut c_void;
     fn VirtualFreeEx(process: Handle, address: *mut c_void, size: usize, free_type: u32) -> i32;
-    fn CreateRemoteThread(process: Handle, thread_attributes: *mut c_void, stack_size: usize, start_address: Option<ThreadStart>, parameter: *mut c_void, creation_flags: u32, thread_id: *mut u32) -> Handle;
+    fn CreateRemoteThread(
+      process: Handle,
+      thread_attributes: *mut c_void,
+      stack_size: usize,
+      start_address: Option<ThreadStart>,
+      parameter: *mut c_void,
+      creation_flags: u32,
+      thread_id: *mut u32,
+    ) -> Handle;
   }
 
   #[link(name = "user32")]
